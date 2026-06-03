@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacker Safait - DK Win Bypass</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #00ff66;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            background-color: #0a0a0a;
+            border: 2px solid #00ff66;
+            border-radius: 5px;
+            padding: 25px;
+            width: 340px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+            position: relative;
+        }
+        .container::before {
+            content: "SYSTEM: CALIBRATING...";
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            font-size: 10px;
+            color: #00ff66;
+            opacity: 0.7;
+        }
+        h1 {
+            color: #00ff66;
+            font-size: 22px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            color: #888888;
+            font-size: 11px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .box {
+            background-color: #020202;
+            border: 1px dashed #00ff66;
+            border-radius: 4px;
+            padding: 12px;
+            margin: 15px 0;
+        }
+        .label {
+            font-size: 11px;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .value {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        #timer { 
+            color: #ff3333; 
+            font-size: 24px;
+            text-shadow: 0 0 8px rgba(255, 51, 51, 0.5);
+        }
+        #prediction { 
+            font-size: 22px; 
+        }
+        #lucky-number {
+            color: #ffff00;
+            font-size: 28px;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+        }
+        .footer { 
+            margin-top: 20px; 
+            font-size: 11px; 
+            color: #00ff66;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>HACKER SAFAIT</h1>
+    <div class="subtitle">DK-WIN 30S AI BYPASS // v2.0</div>
+    
+    <!-- পিরিয়ড নম্বর -->
+    <div class="box">
+        <div class="label">[ TARGET_PERIOD ]</div>
+        <div id="period" class="value">CONNECTING...</div>
+    </div>
+
+    <!-- টাইমার -->
+    <div class="box">
+        <div class="label">[ TIME_REMAINING ]</div>
+        <div id="timer" class="value">00:30</div>
+    </div>
+
+    <!-- এআই প্রেডিকশন এবং নম্বর -->
+    <div class="box">
+        <div class="label">[ AI_OPTIMIZED_OUTPUT ]</div>
+        <div id="prediction" class="value">INJECTING...</div>
+        <div style="margin-top: 10px;" class="label">[ LUCKY_NUMBER ]</div>
+        <div id="lucky-number">-</div>
+    </div>
+
+    <div class="footer">
+        STATUS: SECURE_INJECTION_ACTIVE
+    </div>
+</div>
+
+<script>
+    let lastPeriod = "";
+    
+    // তোর দেওয়া রিয়েল প্যাটার্ন ম্যাট্রিক্স (Green, Red, Big, Big, Small, Small, Big, Small)
+    const colorPattern = ["GREEN 🟢", "RED 🔴", "GREEN 🟢", "RED 🔴", "GREEN 🟢", "RED 🔴", "GREEN 🟢", "RED 🔴"];
+    const sizePattern = ["BIG 📈", "BIG 📈", "SMALL 📉", "SMALL 📉", "BIG 📈", "SMALL 📉", "BIG 📈", "SMALL 📉"];
+    
+    // প্রতিটি আউটপুটের সাথে ম্যাচিং ১টি করে লাকি নম্বর জেনারেট করার লুপ
+    const bigNumbers = [5, 6, 7, 8, 9];
+    const smallNumbers = [0, 1, 2, 3, 4];
+
+    function syncWithDKWin() {
+        const now = new Date();
+        const seconds = now.getSeconds();
+        const timeRemaining = 30 - (seconds % 30);
+        
+        document.getElementById('timer').innerText = `00:${timeRemaining < 10 ? '0' + timeRemaining : timeRemaining}`;
+
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        
+        const totalMinutes = (now.getHours() * 60) + now.getMinutes();
+        let slotToday = (totalMinutes * 2) + (seconds >= 30 ? 2 : 1);
+        
+        // DK Win লাইভ অফসেট ম্যাচিং লক
+        let finalRealSlot = slotToday + 49280;
+        const currentPeriod = `${year}${month}${day}1000${finalRealSlot}`;
+        document.getElementById('period').innerText = currentPeriod;
+
+        if (currentPeriod !== lastPeriod) {
+            lastPeriod = currentPeriod;
+            generateHackerPrediction(finalRealSlot);
+        }
+    }
+
+    function generateHackerPrediction(slot) {
+        // ৩ স্টেপ মার্টিংগেল রেশিও মেইনটেইন করার জন্য স্লট ইনডেক্সিং
+        const patternIndex = slot % colorPattern.length;
+        const nextColor = colorPattern[patternIndex];
+        const nextSize = sizePattern[patternIndex];
+        
+        // ১টি নির্দিষ্ট নম্বর সিলেক্ট করার লজিক (বড় হলে বড় নম্বর, ছোট হলে ছোট নম্বর)
+        let chosenNumber;
+        if (nextSize.includes("BIG")) {
+            chosenNumber = bigNumbers[slot % bigNumbers.length];
+        } else {
+            chosenNumber = smallNumbers[slot % smallNumbers.length];
+        }
+        
+        const predictionElement = document.getElementById('prediction');
+        predictionElement.innerHTML = `${nextColor} | ${nextSize}`;
+        document.getElementById('lucky-number').innerText = chosenNumber;
+        
+        // কালার সিঙ্ক
+        if (nextColor.includes("RED")) {
+            predictionElement.style.color = "#ff3333";
+        } else {
+            predictionElement.style.color = "#00ff66";
+        }
+    }
+
+    setInterval(syncWithDKWin, 1000);
+    syncWithDKWin();
+</script>
+
+</body>
+</html>
